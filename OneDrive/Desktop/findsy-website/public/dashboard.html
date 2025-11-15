@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Findsy - My Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="logo">Findsy</h1>
+      <ul class="nav-menu">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/talents.html">Talents</a></li>
+        <li><a href="#" id="logoutBtn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="dashboard">
+    <div class="container">
+      <h2>Welcome back, <span id="userName"></span>!</h2>
+      <p>You’re live on FindSy! <a href="/talents.html">See your card →</a></p>
+
+      <div class="dashboard-card">
+        <h3>Your Profile</h3>
+        <p><strong>Skill:</strong> <span id="userSkill"></span></p>
+        <p><strong>Bio:</strong> <span id="userBio"></span></p>
+        <p><strong>Portfolio:</strong> <a id="userPortfolio" href="#" target="_blank"></a></p>
+        <a href="/profile.html?id=" id="viewPublic" class="btn-view">View Public Profile →</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const sessionId = localStorage.getItem('sessionId');
+    if (!sessionId) window.location.href = '/signin.html';
+
+    fetch('http://localhost:3000/api/dashboard', {
+      headers: { 'Authorization': sessionId }
+    })
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('userName').textContent = data.name;
+      document.getElementById('userSkill').textContent = data.skill;
+      document.getElementById('userBio').textContent = data.bio;
+      const portLink = document.getElementById('userPortfolio');
+      if (data.portfolio) {
+        portLink.href = data.portfolio;
+        portLink.textContent = data.portfolio;
+      } else {
+        portLink.textContent = 'Not added';
+      }
+      document.getElementById('viewPublic').href = `/profile.html?id=${data._id}`;
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('sessionId');
+      window.location.href = '/signin.html';
+    });
+  </script>
+</body>
+</html>

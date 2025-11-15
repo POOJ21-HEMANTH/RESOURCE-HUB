@@ -1,0 +1,176 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); color: #333; min-height: 100vh; }
+
+.navbar { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+.nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+.logo { font-size: 1.8rem; font-weight: 700; background: linear-gradient(45deg, #6e8efb, #a777e2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.nav-menu { display: flex; list-style: none; gap: 2rem; }
+.nav-menu a { text-decoration: none; color: #555; font-weight: 500; transition: 0.3s; }
+.nav-menu a:hover, .nav-menu a.active { color: #6e8efb; }
+.btn-login, .btn-signup { padding: 0.5rem 1rem; border-radius: 50px; font-weight: 600; }
+.btn-login { background: transparent; border: 2px solid #6e8efb; color: #6e8efb; }
+.btn-signup { background: #6e8efb; color: white; }
+.btn-login:hover { background: #6e8efb; color: white; }
+.btn-signup:hover { background: #5a78e0; }
+
+.search-bar { position: relative; }
+.search-bar input { padding: 0.6rem 1rem 0.6rem 2.5rem; border: 2px solid #ddd; border-radius: 50px; width: 220px; font-size: 0.9rem; transition: 0.3s; }
+.search-bar input:focus { outline: none; border-color: #6e8efb; width: 260px; }
+.search-bar i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #aaa; }
+
+.hero { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 120px auto 0; padding: 2rem; gap: 3rem; }
+.hero-content h1 { font-size: 3.2rem; line-height: 1.2; margin-bottom: 1rem; background: linear-gradient(45deg, #333, #6e8efb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-content p { font-size: 1.1rem; color: #666; margin-bottom: 2rem; }
+.btn-find { background: linear-gradient(45deg, #6e8efb, #a777e2); color: white; border: none; padding: 1rem 2rem; font-size: 1.1rem; font-weight: 600; border-radius: 50px; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: 0.3s; box-shadow: 0 10px 20px rgba(110,142,251,0.3); }
+.btn-find:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(110,142,251,0.4); }
+.btn-find:hover i { transform: translateX(5px); }
+
+.hero-image { position: relative; width: 400px; height: 400px; }
+.floating-card { position: absolute; background: white; padding: 1rem 1.5rem; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); font-weight: 600; color: #6e8efb; animation: float 6s ease-in-out infinite; }
+.floating-card:nth-child(1) { top: 20%; left: 10%; }
+.floating-card:nth-child(2) { top: 50%; right: 10%; animation-delay: 2s; }
+.floating-card:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 4s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+@media (max-width: 768px) { .hero { flex-direction: column; text-align: center; } .hero-image { width: 300px; height: 300px; } .nav-menu { display: none; } }
+/* ===== TALENT FEED ===== */
+.talent-feed {
+  margin-top: 120px;
+  padding: 2rem;
+}
+.talent-feed .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+.talent-feed h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(45deg, #6e8efb, #a777e2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.talent-card {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+.talent-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(110,142,251,0.2);
+}
+.card-photo {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+}
+.talent-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+.skill {
+  font-weight: 600;
+  color: #6e8efb;
+  margin-bottom: 0.5rem;
+}
+.desc {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+.btn-view {
+  display: inline-block;
+  background: linear-gradient(45deg, #6e8efb, #a777e2);
+  color: white;
+  padding: 0.7rem 1.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+.btn-view:hover {
+  transform: scale(1.05);
+}
+
+/* ===== SIGN UP PAGE ===== */
+.signup-section {
+  margin-top: 120px;
+  padding: 3rem 1rem;
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+}
+.signup-container {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+.signup-container h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(45deg, #6e8efb, #a777e2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.signup-container p {
+  color: #666;
+  margin-bottom: 2rem;
+}
+#signupForm input,
+#signupForm textarea {
+  width: 100%;
+  padding: 1rem;
+  margin: 0.8rem 0;
+  border: 2px solid #eee;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+#signupForm input:focus,
+#signupForm textarea:focus {
+  outline: none;
+  border-color: #6e8efb;
+}
+#signupForm textarea {
+  resize: none;
+  height: 100px;
+}
+.btn-submit {
+  background: linear-gradient(45deg, #6e8efb, #a777e2);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 1rem;
+  transition: 0.3s;
+}
+.btn-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(110,142,251,0.3);
+}
+.success-msg {
+  margin-top: 1rem;
+  font-weight: 600;
+}

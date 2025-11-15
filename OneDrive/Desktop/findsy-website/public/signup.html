@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Findsy - Discover Local Talent</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Findsy - Sign Up</title>
+<link rel="stylesheet" href="/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="logo">Findsy</h1>
+      <ul class="nav-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../talents.html">Talents</a></li>
+        <li><a href="#" class="btn-login">Login</a></li>
+        <li><a href="#" class="btn-signup">Sign Up</a></li>
+        <li><a href="/signin.html">Sign In</a></li>
+<li><a href="/signup.html" class="btn-signup">Sign Up</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="signup-section">
+    <div class="signup-container">
+      <h2>Join Findsy as a Talent</h2>
+      <p>Showcase your skills. Get discovered.</p>
+
+      <form id="signupForm">
+        <input type="text" name="name" placeholder="Full Name" required />
+        <input type="text" name="skill" placeholder="Your Skill (e.g. Photographer)" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="url" name="portfolio" placeholder="Portfolio Link (GitHub/Insta)" />
+        <textarea name="bio" placeholder="Short Bio (max 150 chars)" maxlength="150" required></textarea>
+        
+        <button type="submit" class="btn-submit">
+          Sign Up Now <i class="fas fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <p class="success-msg" id="successMsg"></p>
+    </div>
+  </section>
+
+  <script>
+  document.getElementById('signupForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+
+    try {
+      const res = await fetch('http://localhost:3000/api/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      const msg = document.getElementById('successMsg');
+      msg.textContent = result.message;
+      msg.style.color = 'green';
+      e.target.reset();
+
+      // ADD THIS LINE → REDIRECT TO SIGN IN AFTER 1.5 SECONDS
+      setTimeout(() => {
+        window.location.href = '/signin.html';
+      }, 1500);
+
+    } catch (err) {
+      document.getElementById('successMsg').textContent = 'Error. Try again.';
+      document.getElementById('successMsg').style.color = 'red';
+    }
+  });
+</script>
+</body>
+</html>
