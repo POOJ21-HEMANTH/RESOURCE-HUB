@@ -1,0 +1,22 @@
+# Ignore OneDrive & Desktop junk
+*.pdf
+*.docx
+*.xlsx
+*.jpg
+*.png
+*.mp4
+*.zip
+Desktop.ini
+Thumbs.db
+
+# Node.js
+node_modules/
+npm-debug.log
+package-lock.json
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# OS
+.DS_Store
